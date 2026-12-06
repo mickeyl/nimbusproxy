@@ -1,0 +1,14 @@
+NimbusProxy source code is licensed under the MIT License (see LICENSE).
+
+The SteelSeries Nimbus+ product images bundled in
+App/NimbusProxy/Resources/Assets.xcassets/NimbusPlus.imageset
+are copyrighted press material owned by SteelSeries. They were obtained from the
+SteelSeries Nimbus+ press release distributed through MyNewsdesk:
+
+https://www.mynewsdesk.com/steelseries/pressreleases/steelseries-launches-nimbus-plus-wireless-gamepad-controller-for-gaming-across-iphone-ipad-ipod-touch-mac-and-apple-tv-2998285
+
+The images, including the cropped dark-appearance derivative, are used only
+for product identification in this personal project and are explicitly excluded
+from the MIT license grant. If this repository is ever distributed publicly,
+replacing them with owner-made photographs or original illustrations is
+recommended.

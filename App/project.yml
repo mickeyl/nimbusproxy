@@ -1,0 +1,65 @@
+name: NimbusProxy
+options:
+  bundleIdPrefix: de.vanille
+  deploymentTarget:
+    macOS: "14.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+
+packages:
+  NimbusProxyPackage:
+    path: ..
+  CornucopiaCore:
+    url: https://github.com/Cornucopia-Swift/CornucopiaCore
+    branch: master
+
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+
+targets:
+  NimbusProxy:
+    type: application
+    platform: macOS
+    sources:
+      - path: NimbusProxy
+    dependencies:
+      - package: NimbusProxyPackage
+        product: NimbusProxyCore
+      - package: CornucopiaCore
+        product: CornucopiaCore
+    info:
+      path: NimbusProxy/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: NimbusProxy
+        CFBundleShortVersionString: $(MARKETING_VERSION).0
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSUIElement: true
+        LSApplicationCategoryType: public.app-category.utilities
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        ITSAppUsesNonExemptEncryption: false
+        CFBundleLocalizations: [en, de]
+        NSHumanReadableCopyright: "© 2026 Vanille Media"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.vanille.NimbusProxy
+    preBuildScripts:
+      - name: Create Shark Resources
+        basedOnDependencyAnalysis: false
+        script: |
+          unset SDKROOT
+          /opt/homebrew/bin/shark "$PROJECT_FILE_PATH" "$PROJECT_DIR/NimbusProxy/Resources/Shark.swift" --target NimbusProxy --framework appkit --name R --deps /tmp/deps-nimbusproxy.d
+        outputFiles:
+          - $(SRCROOT)/NimbusProxy/Resources/Shark.swift
+    postCompileScripts:
+      - name: Stamp build number and patch level from git
+        basedOnDependencyAnalysis: false
+        script: |
+          count=$(git -C "$SRCROOT/.." rev-list --count HEAD 2>/dev/null) || exit 0
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $count" "$TARGET_BUILD_DIR/$INFOPLIST_PATH"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $MARKETING_VERSION.$count" "$TARGET_BUILD_DIR/$INFOPLIST_PATH"
+    scheme:
+      environmentVariables:
+        LOGLEVEL: TRACE
+        OS_ACTIVITY_MODE: disabled

@@ -1,0 +1,8 @@
+.build/
+.swiftpm/
+*.xcodeproj
+build/
+.DS_Store
+App/Config/Local.xcconfig
+App/NimbusProxy/Resources/Shark.swift
+App/NimbusProxy/Resources/Info.plist
